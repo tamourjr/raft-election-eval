@@ -1,0 +1,3 @@
+latency,runs,converged,time_mean,time_ci,time_sd,time_median,time_min,time_max,time_theory,wait_mean,rest_mean,msgs_mean,msgs_ci,msgs_min,msgs_max,msgs_theory,delivered_mean,dropped_mean,crashed_sent_mean,extra_rate,extra_theory,split_rate,split_theory,lost_rounds_mean,safety_ok
+1,10000,10000,179.6896,0.8300330391,42.34862445,173,104,512,179.6666667,175.3621,4.3275,6.042,0.009805114777,6,12,6.04,3.028,2.014,7.2632,0.007,0.006622516556,0.007,0.006622516556,0.007,10000
+20,10000,10000,299.4966,2.936325642,149.8125327,241,161,1822,299.9353916,175.6078,123.8888,7.884,0.075268131,6,48,7.898045627,4.256,2.628,11.9226,0.2397,0.24161221,0.2397,0.24161221,0.314,10000

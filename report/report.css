@@ -1,0 +1,138 @@
+@page {
+  size: A4;
+  margin: 16mm 16mm 15mm;
+}
+
+html {
+  font-size: 9.5pt;
+}
+
+body {
+  font-family: "Source Serif Pro", "Charter", Georgia, "Times New Roman", serif;
+  line-height: 1.34;
+  color: #16181d;
+  margin: 0;
+  hyphens: auto;
+  text-align: justify;
+}
+
+header#title-block-header {
+  margin-bottom: 1.1em;
+  border-bottom: 1.2pt solid #16181d;
+  padding-bottom: 0.5em;
+}
+
+h1.title {
+  font-size: 1.62rem;
+  line-height: 1.2;
+  margin: 0 0 0.15em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p.author {
+  margin: 0;
+  font-size: 0.97rem;
+  color: #3d434d;
+}
+
+h2 {
+  font-size: 1.07rem;
+  font-weight: 600;
+  margin: 1.5em 0 0.45em;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 0.99rem;
+  font-weight: 600;
+  margin: 1.15em 0 0.35em;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.62em;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: #f2f3f5;
+  padding: 0.05em 0.28em;
+  border-radius: 2px;
+}
+
+pre {
+  background: #f7f8fa;
+  border: 0.5pt solid #d9dce1;
+  border-radius: 3px;
+  padding: 0.6em 0.8em;
+  margin: 0.7em 0;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.78em;
+  line-height: 1.32;
+  white-space: pre;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.55em 0 0.7em;
+  font-size: 0.82em;
+  page-break-inside: avoid;
+  text-align: left;
+}
+
+th {
+  border-bottom: 1pt solid #16181d;
+  border-top: 1pt solid #16181d;
+  padding: 0.28em 0.45em;
+  font-weight: 600;
+  text-align: left;
+}
+
+td {
+  border-bottom: 0.4pt solid #d9dce1;
+  padding: 0.24em 0.45em;
+  vertical-align: top;
+}
+
+tr:last-child td {
+  border-bottom: 1pt solid #16181d;
+}
+
+ul {
+  margin: 0.5em 0 0.7em;
+  padding-left: 1.15em;
+}
+
+li {
+  margin-bottom: 0.3em;
+}
+
+strong {
+  font-weight: 600;
+}
+
+figure {
+  margin: 0.6em 0 0.8em;
+  page-break-inside: avoid;
+}
+
+figure img {
+  width: 100%;
+}
+
+figcaption {
+  font-size: 0.85em;
+  color: #3d434d;
+  margin-top: 0.2em;
+}

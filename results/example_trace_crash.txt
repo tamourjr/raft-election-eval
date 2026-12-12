@@ -1,0 +1,54 @@
+3 replicas, seed 1, latency 2 ticks, election timeout (150, 300), heartbeat 50
+Election deadlines drawn at start: node 1 -> t=165, node 2 -> t=283, node 3 -> t=277
+
+t= 165  * node 1: candidate term 1
+t= 165  1 -> 2  RequestVote                term 1
+t= 165  1 -> 3  RequestVote                term 1
+t= 167  * node 2: follower  term 1
+t= 167  * node 3: follower  term 1
+t= 167  2 -> 1  VoteReply                  term 1
+t= 167  3 -> 1  VoteReply                  term 1
+t= 169  * node 1: leader    term 1
+t= 169  1 -> 2  AppendEntries (heartbeat)  term 1
+t= 169  1 -> 3  AppendEntries (heartbeat)  term 1
+t= 171  2 -> 1  AppendEntriesReply         term 1
+t= 171  3 -> 1  AppendEntriesReply         term 1
+
+Converged at t=171: node 1 leads term 1, every follower names it as leader.
+
+t= 271  CRASH: node 1 isolated from all peers (heartbeats between t=171 and now not shown)
+
+t= 273  2 -> 1  AppendEntriesReply         DROPPED in flight (sent at t=271)
+t= 273  3 -> 1  AppendEntriesReply         DROPPED in flight (sent at t=271)
+t= 319  1 -> 2  AppendEntries (heartbeat)  term 1
+t= 319  1 -> 2  AppendEntries (heartbeat)  DROPPED (unreachable)
+t= 319  1 -> 3  AppendEntries (heartbeat)  term 1
+t= 319  1 -> 3  AppendEntries (heartbeat)  DROPPED (unreachable)
+t= 369  1 -> 2  AppendEntries (heartbeat)  term 1
+t= 369  1 -> 2  AppendEntries (heartbeat)  DROPPED (unreachable)
+t= 369  1 -> 3  AppendEntries (heartbeat)  term 1
+t= 369  1 -> 3  AppendEntries (heartbeat)  DROPPED (unreachable)
+t= 419  1 -> 2  AppendEntries (heartbeat)  term 1
+t= 419  1 -> 2  AppendEntries (heartbeat)  DROPPED (unreachable)
+t= 419  1 -> 3  AppendEntries (heartbeat)  term 1
+t= 419  1 -> 3  AppendEntries (heartbeat)  DROPPED (unreachable)
+t= 469  1 -> 2  AppendEntries (heartbeat)  term 1
+t= 469  1 -> 2  AppendEntries (heartbeat)  DROPPED (unreachable)
+t= 469  1 -> 3  AppendEntries (heartbeat)  term 1
+t= 469  1 -> 3  AppendEntries (heartbeat)  DROPPED (unreachable)
+t= 492  * node 2: candidate term 2
+t= 492  2 -> 1  RequestVote                term 2
+t= 492  2 -> 1  RequestVote                DROPPED (unreachable)
+t= 492  2 -> 3  RequestVote                term 2
+t= 494  * node 3: follower  term 2
+t= 494  3 -> 2  VoteReply                  term 2
+t= 496  * node 2: leader    term 2
+t= 496  2 -> 1  AppendEntries (heartbeat)  term 2
+t= 496  2 -> 1  AppendEntries (heartbeat)  DROPPED (unreachable)
+t= 496  2 -> 3  AppendEntries (heartbeat)  term 2
+t= 498  3 -> 2  AppendEntriesReply         term 2
+
+Re-converged at t=498: node 2 leads term 2.
+Node 1 still believes it leads term 1; it cannot hear the new leader. Two leaders exist at once, but in different terms, which Raft allows.
+
+Election safety (at most one leader per term): holds; leaders by term = {1: [1], 2: [2]}

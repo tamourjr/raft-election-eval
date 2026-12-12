@@ -1,0 +1,2 @@
+pairs,diff_mean,diff_sd,diff_ci,z,five_faster,equal,five_slower,diff_theory
+1000,12.597,23.09346009,1.431347486,17.24956396,398,602,0,12.57109999
