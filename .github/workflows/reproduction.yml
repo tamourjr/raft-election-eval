@@ -1,0 +1,24 @@
+# Reruns every experiment from scratch on every push, executes the notebook,
+# and fails if any number in results/ differs from the committed one. Figures
+# are rebuilt but not compared, since image bytes can differ between
+# matplotlib versions.
+name: reproduce
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt nbconvert ipykernel
+      - run: sh run_all.sh
+      - name: execute the notebook
+        run: jupyter nbconvert --to notebook --execute raft_experiments.ipynb --output /tmp/executed.ipynb --ExecutePreprocessor.timeout=900
+      - name: results match the committed ones
+        run: git diff --exit-code -- 'results/*.csv' 'results/*.md' 'results/*.txt'
